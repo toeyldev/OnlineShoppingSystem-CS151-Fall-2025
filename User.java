@@ -9,7 +9,7 @@ Purpose:
 import java.util.HashMap;
 
 public abstract class User {
-  private String userID;
+  private final String userID;
   private String name;
   private String phoneNumber;
   private String address;
@@ -43,24 +43,39 @@ public abstract class User {
   }
 
   public void setPhoneNumber(String newPhoneNumber) {
+    if (newPhoneNumber.length() != 10) {
+      System.out.println("Phone number must be 10 digits long.");
+    }
     this.phoneNumber = newPhoneNumber;
   }
 
   public void setAddress(String newAddress) {
+    if (newAddress.length() < 5) {
+      System.out.println("Address must be at least 5 characters long.");
+    }
     this.address = newAddress;
   }
 
   public void setName(String newName) {
+    if (newName.length() < 2) {
+      System.out.println("Name must be at least 2 characters long.");
+    }
     this.name = newName;
   }
 
   public void setUserID(String userID) {
+    if (userID.length() < 5) {
+      System.out.println("User ID must be at least 5 characters long.");
+    }
     this.userID = userID;
   }
 
   public void setPassword(String password) {
     if (PasswordStrengthTest(password)) {
       this.password = password;
+    }
+    else {
+      System.out.println("Password is not strong enough.");
     }
   }
 
@@ -72,6 +87,26 @@ public abstract class User {
   public boolean PasswordStrengthTest(String password) {
     if (password.length() < 10) {
       System.out.println("Password must be at least 10 characters long.");
+      return false;
+    }
+    if (password.contains(" ")) {
+      System.out.println("Password must not contain spaces.");
+      return false;
+    }
+    if (!password.matches(".*[0-9].*")) {
+      System.out.println("Password must contain at least one number.");
+      return false;
+    }
+    if (!password.matches(".*[a-z].*")) {
+      System.out.println("Password must contain at least one lowercase letter.");
+      return false;
+    }
+    if (!password.matches(".*[A-Z].*")) {
+      System.out.println("Password must contain at least one uppercase letter.");
+      return false;
+    }
+    if (!password.matches(".*[!@#$%^&*()].*")) {
+      System.out.println("Password must contain at least one special character.");
       return false;
     }
     return true;
@@ -88,6 +123,9 @@ public abstract class User {
     if (loggedIn) {
       System.out.println("User " + userID + " logged out.");
       loggedIn = false;
+    }
+    else {
+      System.out.println("User " + userID + " is not logged in.");
     }
   }
 

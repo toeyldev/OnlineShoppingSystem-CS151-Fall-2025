@@ -104,30 +104,58 @@ public class Order {
   }
 
   public void setOrderId(String orderId) {
+    if (orderId == null) {
+      System.out.println("Order ID cannot be null.");
+      return;
+    }
     this.orderId = orderId;
   }
 
   public void setPaymentId(String paymentId) {
+    if (paymentId == null) {
+      System.out.println("Payment ID cannot be null.");
+      return;
+    }
     this.paymentId = paymentId;
   }
 
   public void setProductOrdered(HashMap<Product, Integer> productOrdered) {
+    if (productOrdered == null) {
+      System.out.println("Product ordered cannot be null.");
+      return;
+    }
     this.productOrdered = new HashMap<>(productOrdered);
   }
 
   public void setTotalCost(double totalCost) {
+    if (totalCost < 0) {
+      System.out.println("Total cost cannot be negative.");
+      return;
+    }
     this.totalCost = computeTotalCost();
   }
 
   public void setTaxRate(double taxRate) {
+    if (taxRate < 0) {
+      System.out.println("Tax rate cannot be negative.");
+      return;
+    }
     this.taxRate = taxRate;
   }
 
   public void setOrderDate(Date orderDate) {
+    if (orderDate == null) {
+      System.out.println("Order date cannot be null.");
+      return;
+    }
     this.orderDate = orderDate;
   }
 
   public void setDeliveryDate(Date deliveryDate) {
+    if (deliveryDate == null) {
+      System.out.println("Delivery date cannot be null.");
+      return;
+    }
     this.deliveryDate = deliveryDate;
   }
 
