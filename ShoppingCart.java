@@ -108,6 +108,16 @@ public class ShoppingCart implements Operations {
     return productsList.containsKey(p);
   }
 
+  //returns the current quantity of an item in the cart
+  public int getQuantity ( Product p) 
+  {
+    if ( productsList.containsKey ( p)) 
+    {
+        return productsList.get ( p);
+    }
+    return 0; 
+}
+
   public void clearCart() {
     this.productsList.clear();
   }

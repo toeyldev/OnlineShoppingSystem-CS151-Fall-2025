@@ -101,8 +101,18 @@ public class Seller extends User {
     }
   }
 
-  public Product getProductById(String productId) {
-    return productMap.get(productId);
+
+  //fix low case input
+  public Product getProductById ( String productId) 
+  {
+    if ( productId == null || productId.isEmpty ()) 
+    {
+      return null;
+    }
+    // delate spaces in case user enter spaces
+    productId = productId.trim ().toUpperCase ();
+    //add .toUpperCase () to ensure case insensitivity
+    return productMap.get(productId.toUpperCase ());
   }
 
   @Override

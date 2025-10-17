@@ -256,13 +256,52 @@ public class Customer extends User implements Operations {
       boolean isAvailable,
       boolean discountAvailable) {
     HashMap<String, Product> out = new HashMap<>();
-    for (Product p : Main.products) { // <- static access
-      if (category != null && !category.equalsIgnoreCase(p.getCategory())) continue;
+
+      //if input minPrice greater than maxPrice, swap
+      if ( minPrice > maxPrice) 
+       {
+        double temp = minPrice;
+        minPrice = maxPrice;
+        maxPrice = temp;
+        System.out.println ( "Price range swapped: min = " + minPrice + ", max = " + maxPrice);
+      }
+      
+      //remove spaces + lowercase
+      if ( category != null && !category.isEmpty ()) 
+      {
+        category = category.trim ().toLowerCase ();
+      }
+      else 
+      {
+        category = null;
+      }
+
+      int totalCheck = 0;
+      int totalMatch = 0;
+      for ( Product p : Main.products) 
+      { 
+        totalCheck++;
+      //check input if name, or category
+      {
+        boolean matchCategory = p.getCategory ().toLowerCase ().contains ( category);
+        boolean matchName = p.getName ().toLowerCase ().contains ( category);
+
+       //check if not match any
+        if ( !( matchCategory || matchName)) 
+        {
+          continue;
+        }
+      }
       if (p.getPrice() < minPrice || p.getPrice() > maxPrice) continue;
       if (isAvailable && !p.isAvailable()) continue;
       if (discountAvailable && p.getDiscountPercent() <= 0) continue;
       out.put(p.getProductId(), p);
+      totalMatch++;
     }
+
+    System.out.println ( "Products checked: " + totalCheck);
+    System.out.println ( "Products matched: " + totalMatch);
+
     return out;
   }
 }

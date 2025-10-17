@@ -216,12 +216,21 @@ public class Main {
           // Display estimated total cost
           customer.getCart().calculateTotal();
           break;
+          
+        //fix
         case 3: // Add to cart
           // Get product ID
           System.out.print("What is the product ID? ");
           String productAdd = scanner.nextLine();
           checkExit(productAdd);
           Product pAdd = sellers.get("S001").getProductById(productAdd);
+
+          //if product not found
+          if ( pAdd == null) 
+          {
+            System.out.println ("Product not found. Please enter again.");
+            break;
+          }
 
           // Get quantity
           System.out.print("What is the quantity? ");
@@ -238,16 +247,47 @@ public class Main {
             break;
           }
 
-          int availableStock = pAdd.getStock();
+          int availableStock = pAdd.getStock ();
+          if ( availableStock == 0) 
+          {
+            System.out.println ("Sorry, this product is out of stock.");
+            break;
+          }
           if (addQty > availableStock) {
+
             System.out.printf(
                 "Only %d %s are available. Please enter a lower quantity.%n",
                 availableStock, pAdd.getName());
+                break;
           }
 
-          // Add Product to cart
-          customer.addProduct(pAdd, addQty);
+          //add product to cart
+          int currentInCart = customer.getCart ().getQuantity ( pAdd);
+
+          //check if out of stock
+          if (availableStock == 0) 
+          {
+            System.out.println ( "Sorry, this product is out of stock.");
+            break;
+          }
+
+          //check if adding exceeds stock
+          if (addQty > availableStock) 
+          {
+            System.out.printf ( "Only %d %s are available. Please enter a lower quantity.%n",
+            availableStock, pAdd.getName ());
+            break;
+          }
+
+          //check if current in cart + adding exceeds stock
+          if ( currentInCart + addQty > availableStock) 
+          {
+            System.out.printf ( "You already have %d in cart. Only %d total available.%n", currentInCart, availableStock);
+            break;
+          }
+          customer.addProduct ( pAdd, addQty);
           break;
+        
         case 4: // Remove from cart
           // Get product ID
           System.out.print("What is the product ID? ");
@@ -338,10 +378,13 @@ public class Main {
           checkExit(refundID);
           customer.checkRefund(refundID);
           break;
+          
+        //search in both name and category
         case 15:
-          System.out.print("Enter category to search (or leave blank for all): ");
-          String category = scanner.nextLine();
-          if (category.isBlank()) category = null;
+          System.out.print("Enter category or name to search (or leave blank for all): ");
+          String input = scanner.nextLine ();
+          if ( input.isBlank()) 
+          input = null;
 
           System.out.print("Enter minimum price: ");
           double minPrice = -1;
@@ -366,7 +409,7 @@ public class Main {
           boolean discountAvailable = scanner.nextLine().equalsIgnoreCase("yes");
 
           HashMap<String, Product> results =
-              customer.searchProducts(category, minPrice, maxPrice, isAvailable, discountAvailable);
+              customer.searchProducts(input, minPrice, maxPrice, isAvailable, discountAvailable);
           if (results.isEmpty()) {
             System.out.println("No products match your search criteria.");
           } else {
