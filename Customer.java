@@ -20,8 +20,8 @@ public class Customer extends User implements Operations {
   private ArrayList<Order> orders;
 
   // Constructor
-  public Customer(String userID, String name, String phoneNumber, String address, String password) {
-    super(userID, name, phoneNumber, address, password);
+  public Customer(String userID, String name, String email, String phoneNumber, String address, String password) {
+    super(userID, name, phoneNumber, email, address, password);
 
     if (instanceCount >= MAX_INSTANCES) {
       throw new IllegalStateException("Reached max Customer limit " + MAX_INSTANCES);

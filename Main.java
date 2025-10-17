@@ -126,6 +126,9 @@ public class Main {
         System.out.print("Phone number: ");
         String phoneNumber = scanner.nextLine();
         checkExit(phoneNumber);
+        System.out.print("Email address: ");
+        String email = scanner.nextLine();
+        checkExit(email);
         System.out.print("Address: ");
         String address = scanner.nextLine();
         checkExit(address);
@@ -138,7 +141,7 @@ public class Main {
           checkExit(paymentMethod);
         }
 
-        Customer customer = new Customer(customerID, name, phoneNumber, address, "placeholder");
+        Customer customer = new Customer(customerID, name, email, phoneNumber, address, "placeholder");
         customer.setPaymentMethod(paymentMethod);
 
         System.out.print("Almost there! Now, make a password with at least 10 characters: ");
