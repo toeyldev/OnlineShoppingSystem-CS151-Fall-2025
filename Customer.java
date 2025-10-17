@@ -23,9 +23,11 @@ public class Customer extends User implements Operations {
   
 
   // Constructor
-  public Customer(String userID, String name, String email, String phoneNumber, String address, String password) {
+  public Customer(String userID, String name, String email, String phoneNumber, 
+                  String address, String password, boolean hasMembership) {
     super(userID, name, phoneNumber, email, address, password);
 
+    this.hasMembership = false;
     if (instanceCount >= MAX_INSTANCES) {
       throw new IllegalStateException("Reached max Customer limit " + MAX_INSTANCES);
     }
@@ -57,6 +59,11 @@ public class Customer extends User implements Operations {
     return orders;
   }
 
+  public boolean getMembership(){
+    return hasMembership;
+  }
+
+  
   public void setCart(ShoppingCart cart) {
     this.cart = cart;
   }
@@ -67,6 +74,10 @@ public class Customer extends User implements Operations {
 
   public void setOrders(ArrayList<Order> orders) {
     this.orders = orders;
+  }
+
+  public void setMembership(boolean hasMembership){
+    this.hasMembership = hasMembership;
   }
 
   // Customer-related functions

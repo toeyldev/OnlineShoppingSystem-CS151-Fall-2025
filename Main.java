@@ -806,6 +806,11 @@ public class Main {
       Product pasta = new Product("P022", "Spaghetti pasta", "Pantry", 60, 1.59);
       Product beans = new Product("P023", "Canned Beans", "Pantry", 40, 1.39);
 
+      // Expand inventory
+      Product instantRamen = new Product("P024", "Instant Ramen", "instantProduct", 100, 1.99);
+      
+
+
       products.add(apple);
       products.add(banana);
       products.add(orange);
@@ -829,6 +834,7 @@ public class Main {
       products.add(rice);
       products.add(pasta);
       products.add(beans);
+      products.add(instantRamen);
 
       // Assign Products to Seller
       Seller seller1 =
