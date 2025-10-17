@@ -20,10 +20,11 @@ public class Seller extends User {
       String userID,
       String name,
       String phoneNumber,
+      String email,
       String address,
       String storeName,
       String password) {
-    super(userID, name, phoneNumber, address, password);
+    super(userID, name, phoneNumber, email, address, password);
 
     if (instanceCount >= MAX_INSTANCES) {
       throw new IllegalStateException("Reached max Seller limit " + MAX_INSTANCES);

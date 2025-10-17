@@ -16,10 +16,16 @@ public abstract class User {
   private String password;
   private boolean loggedIn;
 
+  // new attribute for fork
+  private String email;
+  
+
+
   // Constructor
-  public User(String userID, String name, String phoneNumber, String address, String password) {
+  public User(String userID, String name, String email, String phoneNumber, String address, String password) {
     this.userID = userID;
     this.name = name;
+    this.email = email;
     this.phoneNumber = phoneNumber;
     this.address = address;
     this.password = password;
@@ -40,6 +46,15 @@ public abstract class User {
 
   public String getAddress() {
     return address;
+  }
+
+  // new getter and setter
+  public String getEmail() {
+    return email;
+  }
+
+  public void setEmail(String email) {
+    this.email = email;
   }
 
   public void setPhoneNumber(String newPhoneNumber) {

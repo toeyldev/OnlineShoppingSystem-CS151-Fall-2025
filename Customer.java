@@ -19,10 +19,15 @@ public class Customer extends User implements Operations {
   private String paymentMethod;
   private ArrayList<Order> orders;
 
-  // Constructor
-  public Customer(String userID, String name, String phoneNumber, String address, String password) {
-    super(userID, name, phoneNumber, address, password);
+  private boolean hasMembership;
+  
 
+  // Constructor
+  public Customer(String userID, String name, String email, String phoneNumber, 
+                  String address, String password, boolean hasMembership) {
+    super(userID, name, phoneNumber, email, address, password);
+
+    this.hasMembership = false;
     if (instanceCount >= MAX_INSTANCES) {
       throw new IllegalStateException("Reached max Customer limit " + MAX_INSTANCES);
     }
@@ -54,6 +59,11 @@ public class Customer extends User implements Operations {
     return orders;
   }
 
+  public boolean getMembership(){
+    return hasMembership;
+  }
+
+  
   public void setCart(ShoppingCart cart) {
     this.cart = cart;
   }
@@ -64,6 +74,14 @@ public class Customer extends User implements Operations {
 
   public void setOrders(ArrayList<Order> orders) {
     this.orders = orders;
+  }
+
+  public void setMembership(boolean hasMembership){
+    this.hasMembership = hasMembership;
+  }
+
+  public void addMembership(boolean hasMembership){
+    setMembership(true);
   }
 
   // Customer-related functions
@@ -99,6 +117,10 @@ public class Customer extends User implements Operations {
     if (this.cart.getproductsList().isEmpty()) {
       System.out.println("Your cart is empty. Please add items before placing an order.");
       return;
+    }
+
+    if (!hasMembership) {
+      System.out.println("You currently do not have a membership. Would you like to join? (y/n): ");
     }
 
     if (paymentMethod == null) {

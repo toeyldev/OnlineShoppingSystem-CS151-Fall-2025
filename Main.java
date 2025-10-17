@@ -126,6 +126,9 @@ public class Main {
         System.out.print("Phone number: ");
         String phoneNumber = scanner.nextLine();
         checkExit(phoneNumber);
+        System.out.print("Email address: ");
+        String email = scanner.nextLine();
+        checkExit(email);
         System.out.print("Address: ");
         String address = scanner.nextLine();
         checkExit(address);
@@ -138,7 +141,7 @@ public class Main {
           checkExit(paymentMethod);
         }
 
-        Customer customer = new Customer(customerID, name, phoneNumber, address, "placeholder");
+        Customer customer = new Customer(customerID, name, email, phoneNumber, address, "placeholder");
         customer.setPaymentMethod(paymentMethod);
 
         System.out.print("Almost there! Now, make a password with at least 10 characters: ");
@@ -430,6 +433,9 @@ public class Main {
         System.out.print("Name: ");
         String sellerName = scanner.nextLine();
         checkExit(sellerName);
+        System.out.print("Email address: ");
+        String sellerEmail = scanner.nextLine();
+        checkExit(sellerEmail);
         System.out.print("Phone number: ");
         String sellerPhoneNumber = scanner.nextLine();
         checkExit(sellerPhoneNumber);
@@ -441,7 +447,7 @@ public class Main {
         checkExit(storeName);
         Seller seller =
             new Seller(
-                sellerID, sellerName, sellerPhoneNumber, sellerAddress, storeName, "placeholder");
+                sellerID, sellerName, sellerPhoneNumber, sellerEmail, sellerAddress, storeName, "placeholder");
 
         System.out.print("Almost there! Now, make a password with at least 10 characters: ");
         String sellerPassword = scanner.nextLine();
@@ -800,6 +806,11 @@ public class Main {
       Product pasta = new Product("P022", "Spaghetti pasta", "Pantry", 60, 1.59);
       Product beans = new Product("P023", "Canned Beans", "Pantry", 40, 1.39);
 
+      // Expand inventory
+      Product instantRamen = new Product("P024", "Instant Ramen", "instantProduct", 100, 1.99);
+      
+
+
       products.add(apple);
       products.add(banana);
       products.add(orange);
@@ -823,6 +834,7 @@ public class Main {
       products.add(rice);
       products.add(pasta);
       products.add(beans);
+      products.add(instantRamen);
 
       // Assign Products to Seller
       Seller seller1 =
@@ -830,6 +842,7 @@ public class Main {
               "S001",
               "Bush Nguyen ",
               "111-222-3344",
+              "labubulover@yahoo.com",
               "1 Washington Sq, San Jose, CA",
               "FreshMart",
               "password123");
@@ -843,11 +856,12 @@ public class Main {
       // Set up default customers
       Customer c1 =
           new Customer(
-              "C001", "Toey Lui", "406-123-1111", "1 Washington Sq, San Jose, CA", "password123");
+              "C001", "Toey Lui", "1234567890@gmail.com", "406-123-1111", "1 Washington Sq, San Jose, CA", "password123");
       Customer c2 =
           new Customer(
               "C002",
               "Sweksha Shaw",
+              "oinkydoinky@sjsu.edu",
               "406-123-2222",
               "1 Washington Sq, San Jose, CA",
               "password123");
@@ -855,6 +869,7 @@ public class Main {
           new Customer(
               "C003",
               "Matthew Yeh",
+              "0987654321@hotmail.com",
               "406-123-3333",
               "1 Washington Sq, San Jose, CA",
               "password123");
