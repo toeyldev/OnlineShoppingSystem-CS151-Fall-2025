@@ -19,6 +19,9 @@ public class Customer extends User implements Operations {
   private String paymentMethod;
   private ArrayList<Order> orders;
 
+  private boolean hasMembership;
+  
+
   // Constructor
   public Customer(String userID, String name, String email, String phoneNumber, String address, String password) {
     super(userID, name, phoneNumber, email, address, password);

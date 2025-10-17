@@ -18,7 +18,7 @@ public abstract class User {
 
   // new attribute for fork
   private String email;
-
+  
 
 
   // Constructor
