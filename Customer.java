@@ -80,6 +80,10 @@ public class Customer extends User implements Operations {
     this.hasMembership = hasMembership;
   }
 
+  public void addMembership(boolean hasMembership){
+    setMembership(true);
+  }
+
   // Customer-related functions
   public void changePaymentMethod(String paymentMethod) {
     setPaymentMethod(paymentMethod);
@@ -113,6 +117,10 @@ public class Customer extends User implements Operations {
     if (this.cart.getproductsList().isEmpty()) {
       System.out.println("Your cart is empty. Please add items before placing an order.");
       return;
+    }
+
+    if (!hasMembership) {
+      System.out.println("You currently do not have a membership. Would you like to join? (y/n): ");
     }
 
     if (paymentMethod == null) {
